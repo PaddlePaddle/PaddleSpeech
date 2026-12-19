@@ -50,7 +50,7 @@ def replace_temperature(match) -> str:
     """
     sign = match.group(1)
     temperature = match.group(2)
-    unit = match.group(3)
+    unit = match.group(4)
     sign: str = "零下" if sign else ""
     temperature: str = num2str(temperature)
     unit: str = "摄氏度" if unit == "摄氏度" else "度"
@@ -59,7 +59,7 @@ def replace_temperature(match) -> str:
 
 
 def replace_measure(sentence) -> str:
-    for q_notation in measure_dict:
+    for q_notation in sorted(measure_dict, key=len, reverse=True):
         if q_notation in sentence:
             sentence = sentence.replace(q_notation, measure_dict[q_notation])
     return sentence
